@@ -1,5 +1,4 @@
 using System.Collections;
-using UnityEditor.EditorTools;
 using UnityEngine;
 
 /// <summary>
@@ -47,14 +46,6 @@ public class Gun : MonoBehaviour
 
     public bool IsReady { get { return Time.time >= nextFireTime; } }
 
-    // gets all the coponents we need references to, and removes the Player layer from the shootable layers so you can't shoot yourself
-    private void Awake()
-    {
-        _camera = GetComponentInParent<Camera>();
-        _audio = GetComponent<AudioSource>();
-        _modifiers = GetComponents<WeaponModifier>(); // plural, gets all of them modifiers
-        shootableLayers &= ~LayerMask.GetMask("Player");
-    }
 
     // Fires one shot right now with the given damage multiplier (from the archetype). The archetype decides when to call this.
     public void Fire(float damageMultiplier)
@@ -74,6 +65,15 @@ public class Gun : MonoBehaviour
         {
             FireHitscan(shot);
         }
+    }
+
+    // gets all the coponents we need references to, and removes the Player layer from the shootable layers so you can't shoot yourself
+    private void Awake()
+    {
+        _camera = GetComponentInParent<Camera>();
+        _audio = GetComponent<AudioSource>();
+        _modifiers = GetComponents<WeaponModifier>(); // plural, gets all of them modifiers
+        shootableLayers &= ~LayerMask.GetMask("Player");
     }
 
     private void FireHitscan(ShotData shot)
@@ -122,7 +122,7 @@ public class Gun : MonoBehaviour
     private void TraceShot(ShotData shot, Vector3 direction)
     {
         Vector3 endPoint = shot.Origin + direction * shot.Range; // where the beam ends if it hits nothing
-        bool didHit = Physics.Raycast(shot.Origin, direction, out RaycastHit hit, range, shootableLayers, QueryTriggerInteraction.Ignore);
+        bool didHit = Physics.Raycast(shot.Origin, direction, out RaycastHit hit, shot.Range, shootableLayers, QueryTriggerInteraction.Ignore);
         if (didHit)
         {
             endPoint = hit.point;
