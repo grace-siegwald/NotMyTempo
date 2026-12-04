@@ -17,6 +17,11 @@ public class SpreadModifier : WeaponModifier
     [Tooltip("Shot range x this. Lower = shorter range. At .4 range drops by over half")]
     [SerializeField] private float rangeMultiplier = 0.4f;
 
+    
+    /// <summary>
+    /// calculates damage, range, and spread of the shot
+    /// </summary>
+    /// <param name="shot"></param>
     public override void ModifyShot(ShotData shot) // calculates damage, range, and spread of the shot
     {
         shot.Damage *= pelletDamageMultiplier;
