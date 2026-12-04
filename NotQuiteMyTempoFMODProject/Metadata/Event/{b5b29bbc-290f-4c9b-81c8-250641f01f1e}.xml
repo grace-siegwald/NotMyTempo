@@ -2,7 +2,7 @@
 <objects serializationModel="Studio.02.03.00">
 	<object class="Event" id="{b5b29bbc-290f-4c9b-81c8-250641f01f1e}">
 		<property name="name">
-			<value>charge weapon</value>
+			<value>Charge Weapon</value>
 		</property>
 		<property name="outputFormat">
 			<value>0</value>
@@ -103,8 +103,11 @@
 	<object class="MixerBusPanner" id="{c67f51ec-99a5-478a-ae52-5af90efb4b8f}" />
 	<object class="SingleSound" id="{f91ebf6a-e614-405e-8db9-313eeb0df005}">
 		<property name="length">
-			<value>0.60000000000000009</value>
+			<value>0.45000000000000001</value>
 		</property>
+		<relationship name="fadeInCurve">
+			<destination>{a8304708-e09c-4a76-a6e4-ae03540149f2}</destination>
+		</relationship>
 		<relationship name="fadeOutCurve">
 			<destination>{39bb86f1-b704-4a19-b847-22b16c0e192c}</destination>
 		</relationship>
@@ -128,7 +131,7 @@
 	</object>
 	<object class="SingleSound" id="{53d9d086-0ed7-4a73-a76c-872c2200c625}">
 		<property name="start">
-			<value>0.60000000000000009</value>
+			<value>0.45000000000000001</value>
 		</property>
 		<property name="length">
 			<value>3.5999999999999988</value>
@@ -162,7 +165,7 @@
 	</object>
 	<object class="LoopRegion" id="{04c9eeff-5e12-4ce4-9208-2501b9dbfbcb}">
 		<property name="position">
-			<value>0.60000000000000009</value>
+			<value>0.45000000000000001</value>
 		</property>
 		<property name="length">
 			<value>3.5999999999999988</value>
@@ -181,6 +184,14 @@
 	</object>
 	<object class="MixerBusPanner" id="{95c0e3aa-707d-4542-961d-53a92b97c4c7}" />
 	<object class="MixerBusFader" id="{bd21f5d7-29ac-4421-bd1a-b4ccff0ab4e1}" />
+	<object class="FadeCurve" id="{a8304708-e09c-4a76-a6e4-ae03540149f2}">
+		<relationship name="startPoint">
+			<destination>{c6174185-7291-4e06-a747-34075d82fc00}</destination>
+		</relationship>
+		<relationship name="endPoint">
+			<destination>{ca5bab77-61ae-4db9-9ae4-504dcf1d32f9}</destination>
+		</relationship>
+	</object>
 	<object class="FadeCurve" id="{39bb86f1-b704-4a19-b847-22b16c0e192c}">
 		<relationship name="startPoint">
 			<destination>{830d581d-2a17-4628-9933-dcb7e8819a58}</destination>
@@ -218,9 +229,28 @@
 	</object>
 	<object class="MixerBusPanner" id="{b61d7ea3-1a61-427b-9a59-ca0349bf3f08}" />
 	<object class="MixerBusFader" id="{2859c106-ad13-43ab-b6e6-dbe1dc53d9e3}" />
+	<object class="AutomationPoint" id="{c6174185-7291-4e06-a747-34075d82fc00}">
+		<property name="position">
+			<value>0</value>
+		</property>
+		<property name="value">
+			<value>0</value>
+		</property>
+		<property name="curveShape">
+			<value>-0.2547189</value>
+		</property>
+	</object>
+	<object class="AutomationPoint" id="{ca5bab77-61ae-4db9-9ae4-504dcf1d32f9}">
+		<property name="position">
+			<value>0.050000000000000003</value>
+		</property>
+		<property name="value">
+			<value>1</value>
+		</property>
+	</object>
 	<object class="AutomationPoint" id="{830d581d-2a17-4628-9933-dcb7e8819a58}">
 		<property name="position">
-			<value>0.20000000000000001</value>
+			<value>0.45000000000000001</value>
 		</property>
 		<property name="value">
 			<value>1</value>
@@ -231,7 +261,7 @@
 	</object>
 	<object class="AutomationPoint" id="{3a81ba85-95d5-4580-8967-07fdf336a66d}">
 		<property name="position">
-			<value>0.60000000000000009</value>
+			<value>0.45000000000000001</value>
 		</property>
 		<property name="value">
 			<value>0</value>
@@ -240,7 +270,7 @@
 	<object class="MixerBusFader" id="{ca37f88c-5c02-4bdd-a17e-4ba4ceb81975}" />
 	<object class="AutomationPoint" id="{83f505d2-d7d5-40c0-8259-92d28aab0e6a}">
 		<property name="position">
-			<value>0.60000000000000009</value>
+			<value>0.45000000000000001</value>
 		</property>
 		<property name="value">
 			<value>0</value>
@@ -251,7 +281,7 @@
 	</object>
 	<object class="AutomationPoint" id="{9b23098f-d9b5-4285-978e-8bd9f64750d9}">
 		<property name="position">
-			<value>1</value>
+			<value>0.5</value>
 		</property>
 		<property name="value">
 			<value>1</value>
@@ -259,7 +289,7 @@
 	</object>
 	<object class="AutomationPoint" id="{88ad23b6-e3fa-430f-8f93-06e555249936}">
 		<property name="position">
-			<value>3.7999999999999989</value>
+			<value>4</value>
 		</property>
 		<property name="value">
 			<value>1</value>
@@ -270,7 +300,7 @@
 	</object>
 	<object class="AutomationPoint" id="{b8180d90-6414-40bc-9dcd-bb1b2fe13478}">
 		<property name="position">
-			<value>4.1999999999999975</value>
+			<value>4.0499999999999989</value>
 		</property>
 		<property name="value">
 			<value>0</value>

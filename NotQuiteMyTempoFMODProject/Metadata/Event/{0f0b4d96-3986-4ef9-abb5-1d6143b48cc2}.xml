@@ -2,7 +2,7 @@
 <objects serializationModel="Studio.02.03.00">
 	<object class="Event" id="{0f0b4d96-3986-4ef9-abb5-1d6143b48cc2}">
 		<property name="name">
-			<value>Off-beat shot</value>
+			<value>Off-Beat Shot</value>
 		</property>
 		<property name="outputFormat">
 			<value>0</value>
@@ -98,6 +98,10 @@
 		<property name="pitch">
 			<value>-6.5</value>
 		</property>
+		<relationship name="modulators">
+			<destination>{81fe4ab6-d32f-44f0-a777-cce170293ac3}</destination>
+			<destination>{a4542a10-f5c9-4a00-9fcd-e9a4b0d9f167}</destination>
+		</relationship>
 		<relationship name="sounds">
 			<destination>{0f211c29-5551-4d28-a01e-3f19d0183d6c}</destination>
 			<destination>{34135e3f-e783-480b-93fa-d44e352fbd3b}</destination>
@@ -128,6 +132,22 @@
 	</object>
 	<object class="MixerBusPanner" id="{39a6049c-f152-42b1-9f19-10a37383de75}" />
 	<object class="MixerBusFader" id="{6bd118c1-1e4a-4b3e-baf2-5887df4d7ca5}" />
+	<object class="RandomizerModulator" id="{81fe4ab6-d32f-44f0-a777-cce170293ac3}">
+		<property name="nameOfPropertyBeingModulated">
+			<value>pitch</value>
+		</property>
+		<property name="amount">
+			<value>7.5</value>
+		</property>
+	</object>
+	<object class="RandomizerModulator" id="{a4542a10-f5c9-4a00-9fcd-e9a4b0d9f167}">
+		<property name="nameOfPropertyBeingModulated">
+			<value>volume</value>
+		</property>
+		<property name="amount">
+			<value>3</value>
+		</property>
+	</object>
 	<object class="SingleSound" id="{0f211c29-5551-4d28-a01e-3f19d0183d6c}">
 		<relationship name="audioFile">
 			<destination>{850a5186-9c1e-401e-a5e5-14984532da68}</destination>

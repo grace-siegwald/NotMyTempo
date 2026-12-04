@@ -2,7 +2,7 @@
 <objects serializationModel="Studio.02.03.00">
 	<object class="Event" id="{21c7a606-fd73-4245-9ab2-d2250b3c9154}">
 		<property name="name">
-			<value>Dry trigger when overheated</value>
+			<value>Dry Trigger (Overheated)</value>
 		</property>
 		<property name="outputFormat">
 			<value>0</value>

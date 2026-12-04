@@ -2,7 +2,7 @@
 <objects serializationModel="Studio.02.03.00">
 	<object class="Event" id="{e4fd6bcb-f9b1-4396-ab93-836360cf2a3f}">
 		<property name="name">
-			<value>Bullet impact enemy</value>
+			<value>Bullet Impact Enemy</value>
 		</property>
 		<property name="outputFormat">
 			<value>0</value>
@@ -89,6 +89,19 @@
 	</object>
 	<object class="MixerBusPanner" id="{10e27525-91af-486c-82de-20ce2b9e3ca5}" />
 	<object class="MultiSound" id="{878db550-9f97-467c-92f6-3c28121d60d8}">
+		<property name="isAsync">
+			<value>true</value>
+		</property>
+		<property name="playlistMode">
+			<value>1</value>
+		</property>
+		<relationship name="modulators">
+			<destination>{07f13d55-a5d0-4d8c-ab17-bf58730fd785}</destination>
+			<destination>{cf34d326-88df-485e-8e3e-b87706cc8aa9}</destination>
+		</relationship>
+		<relationship name="fadeOutCurve">
+			<destination>{337771a2-af24-4914-9db8-be3c582a7874}</destination>
+		</relationship>
 		<relationship name="sounds">
 			<destination>{23a33b02-e605-49d5-becc-179449158e02}</destination>
 			<destination>{3da587ef-ae3b-4d66-b01a-62a0351b59a8}</destination>
@@ -116,6 +129,30 @@
 	</object>
 	<object class="MixerBusPanner" id="{092632f1-0a16-4b58-a332-f411e72379d2}" />
 	<object class="MixerBusFader" id="{2b4d3438-33c0-4106-9478-a5ace10de896}" />
+	<object class="RandomizerModulator" id="{07f13d55-a5d0-4d8c-ab17-bf58730fd785}">
+		<property name="nameOfPropertyBeingModulated">
+			<value>volume</value>
+		</property>
+		<property name="amount">
+			<value>3</value>
+		</property>
+	</object>
+	<object class="RandomizerModulator" id="{cf34d326-88df-485e-8e3e-b87706cc8aa9}">
+		<property name="nameOfPropertyBeingModulated">
+			<value>pitch</value>
+		</property>
+		<property name="amount">
+			<value>7</value>
+		</property>
+	</object>
+	<object class="FadeCurve" id="{337771a2-af24-4914-9db8-be3c582a7874}">
+		<relationship name="startPoint">
+			<destination>{4b17fa96-e616-487f-94d1-9c487200f694}</destination>
+		</relationship>
+		<relationship name="endPoint">
+			<destination>{332737a6-c904-4a0a-a1a2-324fc2518895}</destination>
+		</relationship>
+	</object>
 	<object class="SingleSound" id="{23a33b02-e605-49d5-becc-179449158e02}">
 		<relationship name="audioFile">
 			<destination>{c0050457-a8e2-4a10-a5c0-8ffdfe7832df}</destination>
@@ -138,5 +175,24 @@
 	</object>
 	<object class="MixerBusPanner" id="{7e26afec-e49c-406a-802d-0d7dd1a20342}" />
 	<object class="MixerBusFader" id="{d539bcd9-901b-4106-a6ec-21b0197edef0}" />
+	<object class="AutomationPoint" id="{4b17fa96-e616-487f-94d1-9c487200f694}">
+		<property name="position">
+			<value>0.44</value>
+		</property>
+		<property name="value">
+			<value>1</value>
+		</property>
+		<property name="curveShape">
+			<value>0.25471893</value>
+		</property>
+	</object>
+	<object class="AutomationPoint" id="{332737a6-c904-4a0a-a1a2-324fc2518895}">
+		<property name="position">
+			<value>1</value>
+		</property>
+		<property name="value">
+			<value>0</value>
+		</property>
+	</object>
 	<object class="MixerBusFader" id="{7ef31e2f-b9ca-4d17-9792-287e70a08f9c}" />
 </objects>

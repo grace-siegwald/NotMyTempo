@@ -289565,7 +289565,8 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 8109804386306795130, guid: fbcba9f3c04374145a63ed923a36b021, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 969787447297579362, guid: fbcba9f3c04374145a63ed923a36b021, type: 3}
