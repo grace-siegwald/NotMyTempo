@@ -265051,7 +265051,7 @@ GameObject:
   - component: {fileID: 610464861}
   m_Layer: 6
   m_Name: Cube (2)
-  m_TagString: Untagged
+  m_TagString: ConcreteFloor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -289574,7 +289574,10 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 969787447297579362, guid: fbcba9f3c04374145a63ed923a36b021, type: 3}
       insertIndex: -1
       addedObject: {fileID: 424135667}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 9204545892706032398, guid: fbcba9f3c04374145a63ed923a36b021, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 848328880}
   m_SourcePrefab: {fileID: 100100000, guid: fbcba9f3c04374145a63ed923a36b021, type: 3}
 --- !u!224 &668063314 stripped
 RectTransform:
@@ -346641,7 +346644,7 @@ GameObject:
   - component: {fileID: 725593954}
   m_Layer: 6
   m_Name: Cube
-  m_TagString: Untagged
+  m_TagString: ConcreteFloor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -387356,17 +387359,48 @@ Transform:
   m_Children: []
   m_Father: {fileID: 223521001}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &830740421 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 9204545892706032398, guid: fbcba9f3c04374145a63ed923a36b021, type: 3}
+  m_PrefabInstance: {fileID: 668063313}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &848328868 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5898614285976194355, guid: fbcba9f3c04374145a63ed923a36b021, type: 3}
   m_PrefabInstance: {fileID: 668063313}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 830740421}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1e36f43663f7eff48b5f984e64d1f6fc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
+--- !u!114 &848328880
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 830740421}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f3165336236aa974ca0f6f86ba9e89f3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FootstepAudio
+  footstepEvent:
+    Guid:
+      Data1: 1852836750
+      Data2: 1273440725
+      Data3: 759127689
+      Data4: -2017115402
+    Path: event:/Player/Footsteps
+  surfaceParameterName: SurfaceTerrain
+  stepInterval: 0.4
+  minMoveSpeed: 0.1
+  raycastDistance: 1.2
+  groundMask:
+    serializedVersion: 2
+    m_Bits: 64
 --- !u!43 &848898387
 Mesh:
   m_ObjectHideFlags: 0
@@ -458144,7 +458178,7 @@ GameObject:
   - component: {fileID: 1025324178}
   m_Layer: 6
   m_Name: Cube (4)
-  m_TagString: Untagged
+  m_TagString: ConcreteFloor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -695085,7 +695119,7 @@ GameObject:
   - component: {fileID: 1416876443}
   m_Layer: 6
   m_Name: Cylinder
-  m_TagString: Untagged
+  m_TagString: ConcreteFloor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -738555,7 +738589,7 @@ GameObject:
   - component: {fileID: 1519590903}
   m_Layer: 6
   m_Name: Plane
-  m_TagString: Untagged
+  m_TagString: ConcreteFloor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -802905,7 +802939,7 @@ GameObject:
   - component: {fileID: 1783023976}
   m_Layer: 6
   m_Name: Plane (2)
-  m_TagString: Untagged
+  m_TagString: ConcreteFloor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -804175,7 +804209,7 @@ GameObject:
   - component: {fileID: 1803712181}
   m_Layer: 6
   m_Name: Plane (3)
-  m_TagString: Untagged
+  m_TagString: ConcreteFloor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -812706,7 +812740,7 @@ GameObject:
   - component: {fileID: 1879497995}
   m_Layer: 6
   m_Name: Plane (1)
-  m_TagString: Untagged
+  m_TagString: ConcreteFloor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -831645,7 +831679,7 @@ GameObject:
   - component: {fileID: 1948328260}
   m_Layer: 6
   m_Name: Cube (3)
-  m_TagString: Untagged
+  m_TagString: ConcreteFloor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
