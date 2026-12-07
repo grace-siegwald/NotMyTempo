@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 
@@ -122,7 +123,10 @@ public class Gun : MonoBehaviour
     private void TraceShot(ShotData shot, Vector3 direction)
     {
         Vector3 endPoint = shot.Origin + direction * shot.Range; // where the beam ends if it hits nothing
-        bool didHit = Physics.Raycast(shot.Origin, direction, out RaycastHit hit, shot.Range, shootableLayers, QueryTriggerInteraction.Ignore);
+        RaycastHit[] hits = Physics.RaycastAll(shot.Origin, direction, shot.Range, shootableLayers, QueryTriggerInteraction.Ignore);
+        Comparison<RaycastHit> closestFirst = (a, b) => a.distance.CompareTo(b.distance);
+        Array.Sort(hits, closestFirst);
+
         if (didHit)
         {
             endPoint = hit.point;
