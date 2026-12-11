@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
 using Unity.Mathematics;
+using FMODUnity;
 
 /// <summary>
 /// Handles all the velocity stuff and moves the CharacterController (hence "motor"). Also manages running and gravity!
@@ -50,8 +51,17 @@ public class PlayerMotor : MonoBehaviour
     private bool _hasJumpedSinceGrounded; // has the player jumped since they've been on the ground? (needed bc coyoted time)
     private const float CapsuleCheckRadiusScale = 0.95f; // used for checking radius 
     private const float CapsuleCheckLift = 0.1f; // used for checking lift of capsule
-    private const float HeightTolerance = 0.01f; 
+    private const float HeightTolerance = 0.01f;
 
+    [Header("Jump and Landing Audio")]
+    [SerializeField] private EventReference jumpSFX;
+    [SerializeField] private EventReference landingSFX;
+    [SerializeField] private string landingParameterName = "Landing Distance";
+
+    [SerializeField] private float hardLandingThreshold = 30f;
+
+    [SerializeField] private float softLandingValue = 0f;
+    [SerializeField] private float hardLandingValue = 1f;
 
     // Properties (using the get accessors to recalculate every time it's "read" in Update)
     public Vector3 HorizontalVelocity { get { return new Vector3(_velocity.x, 0f, _velocity.z); } }
@@ -260,6 +270,9 @@ public class PlayerMotor : MonoBehaviour
         }
         _inputReader.ConsumeJump();
 
+        //FMOD
+        RuntimeManager.PlayOneShot(jumpSFX);
+
         if (!isGroundJump)
         {
             _airJumpsUsed++;
@@ -435,6 +448,9 @@ public class PlayerMotor : MonoBehaviour
         bool hasJustLanded = IsGrounded && !wasGrounded;
         if (hasJustLanded) // reset air jumps 
         {
+            //FMOD
+            PlayLandingSound();
+
             _airJumpsUsed = 0;
             _hasJumpedSinceGrounded = false;
             _landedTime = Time.time;
@@ -487,6 +503,28 @@ public class PlayerMotor : MonoBehaviour
         {
             SetHorizontalVelocity(actualHorizontalVelocity);
         }
+    }
+
+    //FMOD Hard vs. Soft Landings
+    private void PlayLandingSound()
+    {
+        float impactSpeed = Mathf.Max(0f, -_velocity.y);
+
+        bool isHardLanding = impactSpeed >= hardLandingThreshold;
+
+        var landingInstance = RuntimeManager.CreateInstance(landingSFX);
+
+        landingInstance.setParameterByName(
+            landingParameterName,
+            isHardLanding ? hardLandingValue : softLandingValue
+        );
+
+        landingInstance.set3DAttributes(
+            RuntimeUtils.To3DAttributes(transform)
+        );
+
+        landingInstance.start();
+        landingInstance.release();
     }
 
     // --- Beat Helpers ---

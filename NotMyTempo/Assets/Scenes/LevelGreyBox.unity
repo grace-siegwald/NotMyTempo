@@ -289497,6 +289497,50 @@ PrefabInstance:
       propertyPath: _mouseSensitivity
       value: 0.3
       objectReference: {fileID: 0}
+    - target: {fileID: 1252778109520367336, guid: fbcba9f3c04374145a63ed923a36b021, type: 3}
+      propertyPath: jumpSFX.Path
+      value: event:/Player/Jump
+      objectReference: {fileID: 0}
+    - target: {fileID: 1252778109520367336, guid: fbcba9f3c04374145a63ed923a36b021, type: 3}
+      propertyPath: landingSFX.Path
+      value: event:/Player/Landing
+      objectReference: {fileID: 0}
+    - target: {fileID: 1252778109520367336, guid: fbcba9f3c04374145a63ed923a36b021, type: 3}
+      propertyPath: jumpSFX.Guid.Data1
+      value: -84033343
+      objectReference: {fileID: 0}
+    - target: {fileID: 1252778109520367336, guid: fbcba9f3c04374145a63ed923a36b021, type: 3}
+      propertyPath: jumpSFX.Guid.Data2
+      value: 1232430902
+      objectReference: {fileID: 0}
+    - target: {fileID: 1252778109520367336, guid: fbcba9f3c04374145a63ed923a36b021, type: 3}
+      propertyPath: jumpSFX.Guid.Data3
+      value: -95956569
+      objectReference: {fileID: 0}
+    - target: {fileID: 1252778109520367336, guid: fbcba9f3c04374145a63ed923a36b021, type: 3}
+      propertyPath: jumpSFX.Guid.Data4
+      value: 1368484746
+      objectReference: {fileID: 0}
+    - target: {fileID: 1252778109520367336, guid: fbcba9f3c04374145a63ed923a36b021, type: 3}
+      propertyPath: hardLandingThreshold
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: 1252778109520367336, guid: fbcba9f3c04374145a63ed923a36b021, type: 3}
+      propertyPath: landingSFX.Guid.Data1
+      value: -282755037
+      objectReference: {fileID: 0}
+    - target: {fileID: 1252778109520367336, guid: fbcba9f3c04374145a63ed923a36b021, type: 3}
+      propertyPath: landingSFX.Guid.Data2
+      value: 1264869395
+      objectReference: {fileID: 0}
+    - target: {fileID: 1252778109520367336, guid: fbcba9f3c04374145a63ed923a36b021, type: 3}
+      propertyPath: landingSFX.Guid.Data3
+      value: 1353995158
+      objectReference: {fileID: 0}
+    - target: {fileID: 1252778109520367336, guid: fbcba9f3c04374145a63ed923a36b021, type: 3}
+      propertyPath: landingSFX.Guid.Data4
+      value: 1822976985
+      objectReference: {fileID: 0}
     - target: {fileID: 3180024606230957420, guid: fbcba9f3c04374145a63ed923a36b021, type: 3}
       propertyPath: buffer
       value: 0.1

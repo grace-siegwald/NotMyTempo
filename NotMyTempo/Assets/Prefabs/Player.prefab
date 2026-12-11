@@ -4257,7 +4257,6 @@ GameObject:
   - component: {fileID: 5898614285976194355}
   - component: {fileID: 3158394883780799947}
   - component: {fileID: 7256194767812660223}
-  - component: {fileID: 8960799588975664294}
   - component: {fileID: 210838821515152782}
   m_Layer: 3
   m_Name: Player
@@ -4366,6 +4365,24 @@ MonoBehaviour:
   _standingHeight: 1.8
   _crouchHeight: 1
   _heightChangeSpeed: 10
+  jumpSFX:
+    Guid:
+      Data1: -84033343
+      Data2: 1232430902
+      Data3: -95956569
+      Data4: 1368484746
+    Path: event:/Player/Jump
+  landingSFX:
+    Guid:
+      Data1: -282755037
+      Data2: 1264869395
+      Data3: 1353995158
+      Data4: 1822976985
+    Path: event:/Player/Landing
+  landingParameterName: Landing Distance
+  hardLandingThreshold: 30
+  softLandingValue: 0
+  hardLandingValue: 1
 --- !u!114 &529886008042086090
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4378,6 +4395,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a78335a5e425be64ea4a40c59ac44622, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DashAbility
+  dashSFX:
+    Guid:
+      Data1: 1908036056
+      Data2: 1260946296
+      Data3: 841524129
+      Data4: 211417737
+    Path: event:/Player/Dash
 --- !u!114 &1221343538436609573
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4392,6 +4416,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SlideAbility
   _startSpeedMargin: 2
   _airborneGraceTime: 0.15
+  slideSFX:
+    Guid:
+      Data1: -632567773
+      Data2: 1302449882
+      Data3: 1905159574
+      Data4: 1357686260
+    Path: event:/Player/Slide
 --- !u!114 &5898614285976194355
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4405,6 +4436,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
   maxHealth: 100
+  regenerationRate: 5
+  regenerationDelay: 3
 --- !u!114 &3158394883780799947
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4435,18 +4468,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: FMODUnity::FMODUnity.StudioListener
   nonRigidbodyVelocity: 0
   attenuationObject: {fileID: 0}
---- !u!114 &8960799588975664294
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9204545892706032398}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a78335a5e425be64ea4a40c59ac44622, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Assets.Scripts.Movement.Abilities.DashAbility
 --- !u!114 &210838821515152782
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4467,3 +4488,10 @@ MonoBehaviour:
   - 0.9
   - 1.5
   _shortestDuration: 0.12
+  mantleSFX:
+    Guid:
+      Data1: 1199236398
+      Data2: 1214866571
+      Data3: -101744990
+      Data4: 1466973006
+    Path: event:/Player/Mantle
