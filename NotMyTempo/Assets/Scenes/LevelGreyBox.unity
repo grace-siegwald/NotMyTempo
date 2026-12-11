@@ -289541,6 +289541,10 @@ PrefabInstance:
       propertyPath: landingSFX.Guid.Data4
       value: 1822976985
       objectReference: {fileID: 0}
+    - target: {fileID: 3180024606230957420, guid: fbcba9f3c04374145a63ed923a36b021, type: 3}
+      propertyPath: buffer
+      value: 0.1
+      objectReference: {fileID: 0}
     - target: {fileID: 4632456424815869919, guid: fbcba9f3c04374145a63ed923a36b021, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

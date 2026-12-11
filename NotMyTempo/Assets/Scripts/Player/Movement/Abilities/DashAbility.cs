@@ -14,6 +14,7 @@ public class DashAbility : MovementAbility
     private float _elapsedDashTime;
     private float _entrySpeed;
     private bool _wasJumpCancelled;
+    private float _beatScale; // 1 on-beat or Stats.OffBeatDashScale off-beat. Set once per dash.
 
     //FMOD
     [SerializeField] EventReference dashSFX;
@@ -47,7 +48,8 @@ public class DashAbility : MovementAbility
         _elapsedDashTime += deltaTime;
         Motor.Velocity = _dashDirection * Stats.DashSpeed;
 
-        bool isFinished = _elapsedDashTime >= Stats.DashDuration;
+        // if beat scale is less than 1 (off beat), isFinished is true earlier. That's how it scales Duration instead of Speed.
+        bool isFinished = _elapsedDashTime >= Stats.DashDuration * _beatScale; 
         if (isFinished)
         {
             Stop();
@@ -80,6 +82,17 @@ public class DashAbility : MovementAbility
         {
             _dashDirection = Motor.transform.forward;
         }
+
+        // only judge the beat once and store it, also check for conductor, better better
+        bool isOnBeat = Conductor == null || Conductor.JudgeAction();
+        if (isOnBeat)
+        {
+            _beatScale = 1f; // if its on beat, do not scale the dash duration at all
+        }
+        else
+        {
+            _beatScale = Stats.OffBeatDashScale; // if its off beat, DO scale the dash duration
+        }
         Motor.Velocity = _dashDirection * Stats.DashSpeed;
     }
     protected override void OnDeactivated()
@@ -87,11 +100,11 @@ public class DashAbility : MovementAbility
         float exitSpeed; 
         if (_wasJumpCancelled)
         {
-            exitSpeed = Mathf.Max(_entrySpeed, Stats.DashJumpSpeed);
+            exitSpeed = Mathf.Max(_entrySpeed, Stats.DashJumpSpeed * _beatScale);
         }
         else
         {
-            exitSpeed = Mathf.Max(_entrySpeed, Stats.DashExitSpeed);
+            exitSpeed = Mathf.Max(_entrySpeed, Stats.DashExitSpeed * _beatScale);
         }
         Motor.SetHorizontalVelocity(_dashDirection * exitSpeed);
     }

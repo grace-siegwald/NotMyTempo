@@ -38,6 +38,7 @@ public class PlayerMotor : MonoBehaviour
     // constants / getting components
     private CharacterController _controller;
     private PlayerInput _inputReader;
+    private Conductor _conductor;
     private readonly List<MovementAbility> _abilities = new List<MovementAbility>();
     private Vector3 _velocity; // THE BIG HOMIE, THE MAN OF THE HOUR
     private const float RisingSpeedThreshold = 0.01f; // new stuff, not fully understood
@@ -84,6 +85,7 @@ public class PlayerMotor : MonoBehaviour
     public MovementAbility ActiveAbility { get; private set; }
     public CharacterController Controller { get { return _controller; } }
     public LayerMask GroundMask { get { return _groundMask; } }
+    public Conductor Conductor { get { return _conductor; }}
     public Vector3 Velocity
     {
         get { return _velocity; }
@@ -94,6 +96,11 @@ public class PlayerMotor : MonoBehaviour
     {
         _controller = GetComponent<CharacterController>();
         _inputReader = GetComponent<PlayerInput>();
+        _conductor = GetComponentInChildren<Conductor>(true);
+        if (_conductor == null)
+        {
+            Debug.LogError("PlayerMotor requires a Conductor component on this GameObject or one of its children.", this);
+        }
 
         if (_stats == null)
         {
@@ -518,5 +525,18 @@ public class PlayerMotor : MonoBehaviour
 
         landingInstance.start();
         landingInstance.release();
+    }
+
+    // --- Beat Helpers ---
+    // If we're going to be moving to the beat as well, we need these beat helpers copied from Fire Acrchtypes
+    // Needed to correctly judge what beat an action happened
+    protected int NearestBeat() // Rounds the current song time to the nearest beat and returns that beat number
+    {
+        return Mathf.RoundToInt(Conductor.SongTime / Conductor.SecondsPerBeat);
+    }
+
+    protected float BeatsSince(int beat) // returns same thing as above, but as a float, smoooooth decimal value
+    {
+        return Conductor.SongTime / Conductor.SecondsPerBeat - beat;
     }
 }
