@@ -1,4 +1,6 @@
 ﻿using UnityEngine;
+using FMODUnity;
+using FMOD.Studio;
 
 // TODO: add description
 public class DashAbility : MovementAbility
@@ -12,6 +14,9 @@ public class DashAbility : MovementAbility
     private float _elapsedDashTime;
     private float _entrySpeed;
     private bool _wasJumpCancelled;
+
+    //FMOD
+    [SerializeField] EventReference dashSFX;
 
     public override int Priority { get { return DashPriority; } }
     public int Charges { get; private set; }
@@ -58,6 +63,9 @@ public class DashAbility : MovementAbility
     }
     protected override void OnActivated()
     {
+        //FMOD
+        RuntimeManager.PlayOneShot(dashSFX);
+
         InputReader.ConsumeDash();
         Charges--;
         _elapsedDashTime = 0f;
