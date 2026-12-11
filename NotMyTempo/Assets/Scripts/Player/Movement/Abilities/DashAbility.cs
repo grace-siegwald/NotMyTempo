@@ -66,11 +66,11 @@ public class DashAbility : MovementAbility
 
         if (Motor.HasMoveInput)
         {
-            _dashDirection = Motor.WishDirection.normalized;
+            _dashDirection = Motor.WishDirection.normalized * ((Conductor.JudgeAction() ? Stats.DashMultiplier : 1 / Stats.DashMultiplier) / Stats.DashMultiplier);
         }
         else
         {
-            _dashDirection = Motor.transform.forward;
+            _dashDirection = Motor.transform.forward * ((Conductor.JudgeAction() ? Stats.DashMultiplier : 1 / Stats.DashMultiplier) / Stats.DashMultiplier);
         }
         Motor.Velocity = _dashDirection * Stats.DashSpeed;
     }

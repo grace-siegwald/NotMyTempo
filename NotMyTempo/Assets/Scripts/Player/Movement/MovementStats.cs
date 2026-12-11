@@ -61,6 +61,11 @@ public class MovementStats : ScriptableObject
     [Tooltip("Horizontal speed a dash-jump lanches, m/s. faster than running, slower than the dash itself")]
     [SerializeField] private float _dashJumpSpeed = 16f;
 
+    // Conductor Integration Stuff
+    [Header("Conductor Integration")]
+    [Tooltip("How much dash is effected by being on/off beat, higher equals more affected")]
+    [SerializeField] private float _dashMultiplier = 2f; 
+
     // Slide Stuff
     [Header("Slide")]
     [Tooltip("A slide starts at least this much faster than your run speed, m/s.")]
@@ -107,6 +112,8 @@ public class MovementStats : ScriptableObject
     public float DashRechargeTime => _dashRechargeTime;
     public float DashExitSpeed => _dashExitSpeed;
     public float DashJumpSpeed => _dashJumpSpeed;
+    // -- Conductor Integration --
+    public float DashMultiplier => _dashMultiplier;
     // -- Slide -- 
     public float SlideBoost  => _slideBoost;
     public float SlideFriction => _slideFriction;
