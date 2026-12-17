@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using FMODUnity;
 
 /// <summary>
 /// Knows what a shot does :)
@@ -43,6 +44,10 @@ public class Gun : MonoBehaviour
     [Tooltip("Music timing source used only to read the beat window for shot heat. The archetype still judges actions.")]
     [SerializeField] private Conductor heatConductor;
 
+    [Header("FMOD")]
+    [SerializeField] private EventReference enemyHitSFX;
+    [SerializeField] private EventReference environmentHitSFX;
+
     private Camera _camera;
     private AudioSource _audio;
     private LineRenderer laserLine;
@@ -52,6 +57,12 @@ public class Gun : MonoBehaviour
     public enum DeliveryMethod { Hitscan, Projectile }
 
     public bool IsReady { get { return Time.timeScale > 0f && Time.time >= nextFireTime && (overheat == null || overheat.CanFire); } }
+    
+    //FMOD
+    public bool IsOverheated
+    {
+        get { return overheat != null && !overheat.CanFire; }
+    }
 
     // Fires one shot right now with the given damage multiplier (from the archetype). The archetype decides when to call this.
     public void Fire(float damageMultiplier)
@@ -117,7 +128,17 @@ public class Gun : MonoBehaviour
         IDamageable target = hit.collider.GetComponentInParent<IDamageable>(); // get the IDamageable component on the hit object
         if (target != null)
         {
+            // Enemy impact sound
+            if (!enemyHitSFX.IsNull)
+                RuntimeManager.PlayOneShot(enemyHitSFX, hit.point);
+
             target.TakeDamage(damage); // deals damage to the target if it has an IDamageable component
+        }
+        else
+        {
+            // Environment impact sound
+            if (!environmentHitSFX.IsNull)
+                RuntimeManager.PlayOneShot(environmentHitSFX, hit.point);
         }
 
         if (hit.rigidbody != null)
@@ -139,7 +160,6 @@ public class Gun : MonoBehaviour
     // plays the shot effect (sound and laser line) for a short duration
     private IEnumerator PlayShotEffect()
     {
-        _audio.Play();
         laserLine.enabled = true;
         yield return laserWait;
         laserLine.enabled = false;

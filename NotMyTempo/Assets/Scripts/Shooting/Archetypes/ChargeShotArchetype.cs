@@ -1,4 +1,6 @@
 using UnityEngine;
+using FMODUnity;
+using FMOD.Studio;
 
 /// <summary>
 /// Charge Shot: hold + release.
@@ -19,6 +21,13 @@ public class ChargeShotArchetype : FireArchetype
     [SerializeField] private int beatsBeforeFizzle = 2;
     [Tooltip("Damage multiplier for a sucessful charge shot.")]
     [SerializeField] private float chargedDamageMultiplier = 4f;
+
+    [Header("FMOD")]
+    [SerializeField] private EventReference chargingSFX;
+    [SerializeField] private EventReference fireSFX;
+    [SerializeField] private EventReference dryShotSFX;
+    private EventInstance chargingInstance;
+
 
     // --- Properties ---
     private int chargeStartBeat; // the beat the player started charging on
@@ -47,6 +56,9 @@ public class ChargeShotArchetype : FireArchetype
     protected override void CancelShot() // base class calls this OnDisable
     {
         IsCharging = false; // stop charging
+
+        //FMOD
+        StopChargingSound();
     }
     private void Update() // each frame, at most one of these three things happen :)
     {
@@ -59,6 +71,15 @@ public class ChargeShotArchetype : FireArchetype
     }
     private void StartCharging() // called when the player presses the fire button
     {
+        //FMOD
+        if (Gun.IsOverheated)
+        {
+            if (!dryShotSFX.IsNull)
+                RuntimeManager.PlayOneShot(dryShotSFX);
+
+            return;
+        }
+
         bool isOnBeat = Conductor.JudgeAction(); // true if the player pressed on the beat, false if off-beat
         if (!isOnBeat) // if the player pressed off-beat, fizzle the shot , get outa here 
         {
@@ -68,6 +89,9 @@ public class ChargeShotArchetype : FireArchetype
 
         IsCharging = true; // start charging
         chargeStartBeat = NearestBeat(); // record the beat the player started charging on
+
+        //FMOD
+        StartChargingSound();
     }   
     private void ReleaseCharge() // called when the player releases the fire button
     {
@@ -86,12 +110,47 @@ public class ChargeShotArchetype : FireArchetype
         }
         
         IsCharging = false; // stop charging
+
+        //FMOD
+        StopChargingSound();
+
+        if (!fireSFX.IsNull)
+            RuntimeManager.PlayOneShot(fireSFX);
+
         Gun.Fire(chargedDamageMultiplier); // tell the gun to fire with the appropriate damage multiplier
         NotifyFired(); // notify any listeners that a shot was fired
     }
     private void Fizzle() // called when the player fizzes out the shot
     {
         IsCharging = false; // stop charging
+
+        //FMOD
+        StopChargingSound();
+
         NotifyFizzled(); // notify any listeners that the shot fizzled
+    }
+    private void StartChargingSound()
+    {
+        if (chargingSFX.IsNull)
+            return;
+
+        // Prevent multiple charging instances
+        StopChargingSound();
+
+        chargingInstance = RuntimeManager.CreateInstance(chargingSFX);
+
+        // Start the FMOD event
+        chargingInstance.start();
+    }
+    private void StopChargingSound()
+    {
+        if (chargingInstance.isValid())
+        {
+            // Allow FMOD's fade-out transition to play
+            chargingInstance.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
+
+            // Release the instance
+            chargingInstance.release();
+        }
     }
 }

@@ -289585,6 +289585,126 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5416657574063369553, guid: fbcba9f3c04374145a63ed923a36b021, type: 3}
+      propertyPath: enemyHitSFX.Path
+      value: event:/Weapon/Bullet Impact Enemy
+      objectReference: {fileID: 0}
+    - target: {fileID: 5416657574063369553, guid: fbcba9f3c04374145a63ed923a36b021, type: 3}
+      propertyPath: enemyHitSFX.Guid.Data1
+      value: -453153845
+      objectReference: {fileID: 0}
+    - target: {fileID: 5416657574063369553, guid: fbcba9f3c04374145a63ed923a36b021, type: 3}
+      propertyPath: enemyHitSFX.Guid.Data2
+      value: 1133967793
+      objectReference: {fileID: 0}
+    - target: {fileID: 5416657574063369553, guid: fbcba9f3c04374145a63ed923a36b021, type: 3}
+      propertyPath: enemyHitSFX.Guid.Data3
+      value: 1669567403
+      objectReference: {fileID: 0}
+    - target: {fileID: 5416657574063369553, guid: fbcba9f3c04374145a63ed923a36b021, type: 3}
+      propertyPath: enemyHitSFX.Guid.Data4
+      value: 1059770208
+      objectReference: {fileID: 0}
+    - target: {fileID: 5416657574063369553, guid: fbcba9f3c04374145a63ed923a36b021, type: 3}
+      propertyPath: environmentHitSFX.Path
+      value: event:/Weapon/Bullet Impact Enviornement
+      objectReference: {fileID: 0}
+    - target: {fileID: 5416657574063369553, guid: fbcba9f3c04374145a63ed923a36b021, type: 3}
+      propertyPath: environmentHitSFX.Guid.Data1
+      value: -1838865908
+      objectReference: {fileID: 0}
+    - target: {fileID: 5416657574063369553, guid: fbcba9f3c04374145a63ed923a36b021, type: 3}
+      propertyPath: environmentHitSFX.Guid.Data2
+      value: 1178038461
+      objectReference: {fileID: 0}
+    - target: {fileID: 5416657574063369553, guid: fbcba9f3c04374145a63ed923a36b021, type: 3}
+      propertyPath: environmentHitSFX.Guid.Data3
+      value: 363151763
+      objectReference: {fileID: 0}
+    - target: {fileID: 5416657574063369553, guid: fbcba9f3c04374145a63ed923a36b021, type: 3}
+      propertyPath: environmentHitSFX.Guid.Data4
+      value: -1229393583
+      objectReference: {fileID: 0}
+    - target: {fileID: 5687687349368564364, guid: fbcba9f3c04374145a63ed923a36b021, type: 3}
+      propertyPath: overheatedSFX.Path
+      value: event:/Weapon/Overheated
+      objectReference: {fileID: 0}
+    - target: {fileID: 5687687349368564364, guid: fbcba9f3c04374145a63ed923a36b021, type: 3}
+      propertyPath: overheatedSFX.Guid.Data1
+      value: -23168394
+      objectReference: {fileID: 0}
+    - target: {fileID: 5687687349368564364, guid: fbcba9f3c04374145a63ed923a36b021, type: 3}
+      propertyPath: overheatedSFX.Guid.Data2
+      value: 1196152472
+      objectReference: {fileID: 0}
+    - target: {fileID: 5687687349368564364, guid: fbcba9f3c04374145a63ed923a36b021, type: 3}
+      propertyPath: overheatedSFX.Guid.Data3
+      value: -187785063
+      objectReference: {fileID: 0}
+    - target: {fileID: 5687687349368564364, guid: fbcba9f3c04374145a63ed923a36b021, type: 3}
+      propertyPath: overheatedSFX.Guid.Data4
+      value: 1334648783
+      objectReference: {fileID: 0}
+    - target: {fileID: 7595124780330760952, guid: fbcba9f3c04374145a63ed923a36b021, type: 3}
+      propertyPath: fireSFX.Path
+      value: event:/Weapon/Charge Weapon Release
+      objectReference: {fileID: 0}
+    - target: {fileID: 7595124780330760952, guid: fbcba9f3c04374145a63ed923a36b021, type: 3}
+      propertyPath: dryShotSFX.Path
+      value: event:/Weapon/Dry Trigger
+      objectReference: {fileID: 0}
+    - target: {fileID: 7595124780330760952, guid: fbcba9f3c04374145a63ed923a36b021, type: 3}
+      propertyPath: chargingSFX.Path
+      value: event:/Weapon/Charge Weapon
+      objectReference: {fileID: 0}
+    - target: {fileID: 7595124780330760952, guid: fbcba9f3c04374145a63ed923a36b021, type: 3}
+      propertyPath: fireSFX.Guid.Data1
+      value: -2098697923
+      objectReference: {fileID: 0}
+    - target: {fileID: 7595124780330760952, guid: fbcba9f3c04374145a63ed923a36b021, type: 3}
+      propertyPath: fireSFX.Guid.Data2
+      value: 1144052879
+      objectReference: {fileID: 0}
+    - target: {fileID: 7595124780330760952, guid: fbcba9f3c04374145a63ed923a36b021, type: 3}
+      propertyPath: fireSFX.Guid.Data3
+      value: -1735678785
+      objectReference: {fileID: 0}
+    - target: {fileID: 7595124780330760952, guid: fbcba9f3c04374145a63ed923a36b021, type: 3}
+      propertyPath: fireSFX.Guid.Data4
+      value: 1241962944
+      objectReference: {fileID: 0}
+    - target: {fileID: 7595124780330760952, guid: fbcba9f3c04374145a63ed923a36b021, type: 3}
+      propertyPath: dryShotSFX.Guid.Data1
+      value: -412265250
+      objectReference: {fileID: 0}
+    - target: {fileID: 7595124780330760952, guid: fbcba9f3c04374145a63ed923a36b021, type: 3}
+      propertyPath: dryShotSFX.Guid.Data2
+      value: 1116458729
+      objectReference: {fileID: 0}
+    - target: {fileID: 7595124780330760952, guid: fbcba9f3c04374145a63ed923a36b021, type: 3}
+      propertyPath: dryShotSFX.Guid.Data3
+      value: 1055397021
+      objectReference: {fileID: 0}
+    - target: {fileID: 7595124780330760952, guid: fbcba9f3c04374145a63ed923a36b021, type: 3}
+      propertyPath: dryShotSFX.Guid.Data4
+      value: -26979543
+      objectReference: {fileID: 0}
+    - target: {fileID: 7595124780330760952, guid: fbcba9f3c04374145a63ed923a36b021, type: 3}
+      propertyPath: chargingSFX.Guid.Data1
+      value: -1246585924
+      objectReference: {fileID: 0}
+    - target: {fileID: 7595124780330760952, guid: fbcba9f3c04374145a63ed923a36b021, type: 3}
+      propertyPath: chargingSFX.Guid.Data2
+      value: 1285237007
+      objectReference: {fileID: 0}
+    - target: {fileID: 7595124780330760952, guid: fbcba9f3c04374145a63ed923a36b021, type: 3}
+      propertyPath: chargingSFX.Guid.Data3
+      value: 103139457
+      objectReference: {fileID: 0}
+    - target: {fileID: 7595124780330760952, guid: fbcba9f3c04374145a63ed923a36b021, type: 3}
+      propertyPath: chargingSFX.Guid.Data4
+      value: 505409601
+      objectReference: {fileID: 0}
     - target: {fileID: 7671840178718082366, guid: fbcba9f3c04374145a63ed923a36b021, type: 3}
       propertyPath: m_Color.b
       value: 1
@@ -289596,6 +289716,46 @@ PrefabInstance:
     - target: {fileID: 7671840178718082366, guid: fbcba9f3c04374145a63ed923a36b021, type: 3}
       propertyPath: m_Color.r
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8305007632489990752, guid: fbcba9f3c04374145a63ed923a36b021, type: 3}
+      propertyPath: onBeatShotSFX.Path
+      value: event:/Weapon/On-Beat Shot Reward
+      objectReference: {fileID: 0}
+    - target: {fileID: 8305007632489990752, guid: fbcba9f3c04374145a63ed923a36b021, type: 3}
+      propertyPath: offBeatShotSFX.Path
+      value: event:/Weapon/Off-Beat Shot
+      objectReference: {fileID: 0}
+    - target: {fileID: 8305007632489990752, guid: fbcba9f3c04374145a63ed923a36b021, type: 3}
+      propertyPath: onBeatShotSFX.Guid.Data1
+      value: 1969665010
+      objectReference: {fileID: 0}
+    - target: {fileID: 8305007632489990752, guid: fbcba9f3c04374145a63ed923a36b021, type: 3}
+      propertyPath: onBeatShotSFX.Guid.Data2
+      value: 1077018412
+      objectReference: {fileID: 0}
+    - target: {fileID: 8305007632489990752, guid: fbcba9f3c04374145a63ed923a36b021, type: 3}
+      propertyPath: onBeatShotSFX.Guid.Data3
+      value: -877418110
+      objectReference: {fileID: 0}
+    - target: {fileID: 8305007632489990752, guid: fbcba9f3c04374145a63ed923a36b021, type: 3}
+      propertyPath: onBeatShotSFX.Guid.Data4
+      value: -530648824
+      objectReference: {fileID: 0}
+    - target: {fileID: 8305007632489990752, guid: fbcba9f3c04374145a63ed923a36b021, type: 3}
+      propertyPath: offBeatShotSFX.Guid.Data1
+      value: 252398998
+      objectReference: {fileID: 0}
+    - target: {fileID: 8305007632489990752, guid: fbcba9f3c04374145a63ed923a36b021, type: 3}
+      propertyPath: offBeatShotSFX.Guid.Data2
+      value: 1324956038
+      objectReference: {fileID: 0}
+    - target: {fileID: 8305007632489990752, guid: fbcba9f3c04374145a63ed923a36b021, type: 3}
+      propertyPath: offBeatShotSFX.Guid.Data3
+      value: 1629337003
+      objectReference: {fileID: 0}
+    - target: {fileID: 8305007632489990752, guid: fbcba9f3c04374145a63ed923a36b021, type: 3}
+      propertyPath: offBeatShotSFX.Guid.Data4
+      value: -1030966205
       objectReference: {fileID: 0}
     - target: {fileID: 9095997064239743825, guid: fbcba9f3c04374145a63ed923a36b021, type: 3}
       propertyPath: m_Color.b
@@ -381508,7 +381668,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2911499903019358067, guid: edf3e774997b94e44a963fa62b4fcb3d, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3869606787300414995, guid: edf3e774997b94e44a963fa62b4fcb3d, type: 3}
       propertyPath: m_LocalPosition.x
