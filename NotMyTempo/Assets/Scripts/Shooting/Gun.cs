@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
@@ -123,26 +124,53 @@ public class Gun : MonoBehaviour
     private void TraceShot(ShotData shot, Vector3 direction)
     {
         Vector3 endPoint = shot.Origin + direction * shot.Range; // where the beam ends if it hits nothing
+        Vector3 lastHitPoint = endPoint; // the last thing this pellet touched, for OnImpact
+        bool didHitAnything = false;
+        int enemiesHit = 0;
+        HashSet<IDamageable> damagedTargets = new HashSet<IDamageable>(); // so an enemy with several colliders only takes damage once
+
+
         RaycastHit[] hits = Physics.RaycastAll(shot.Origin, direction, shot.Range, shootableLayers, QueryTriggerInteraction.Ignore);
         Comparison<RaycastHit> closestFirst = (a, b) => a.distance.CompareTo(b.distance);
         Array.Sort(hits, closestFirst);
 
-        if (didHit)
+        foreach (RaycastHit hit in hits)
         {
-            endPoint = hit.point;
-
             IDamageable target = hit.collider.GetComponentInParent<IDamageable>();
-            if (target != null)
-            {
-                target.TakeDamage(shot.Damage);
-            }
+            bool isEnemy = target != null;
+
+            bool isAlreadyDamaged = isEnemy && !damagedTargets.Add(target); // Add returns false if it was already in the set
+            if (isAlreadyDamaged)
+                continue;
+
+            didHitAnything = true;
+            lastHitPoint = hit.point;
 
             if (hit.rigidbody != null)
             {
                 hit.rigidbody.AddForce(-hit.normal * hitForce);
             }
 
-            NotifyImpact(shot, hit.point);
+            if (!isEnemy) // walls and props stop the beam
+            {
+                endPoint = hit.point;
+                break;
+            }
+
+            target.TakeDamage(shot.Damage);
+            enemiesHit++;
+
+            bool isOutOfPierces = enemiesHit > shot.PierceCount;
+            if (isOutOfPierces)
+            {
+                endPoint = hit.point;
+                break;
+            }
+        }
+
+        if (didHitAnything)
+        {
+            NotifyImpact(shot, lastHitPoint);
         }
 
         BeamTracer beam = Instantiate(beamPrefab);
