@@ -46,6 +46,7 @@ public class WeaponOverheat : MonoBehaviour
     public bool IsVenting => state == VentState.Venting;
     public bool IsJammed => state == VentState.Jammed;
     public bool CanFire => isActiveAndEnabled && !IsOverheated && Time.timeScale > 0f;
+    public bool IsHeld { get; set; } = true; // set by GunSwitcher. Holstered guns keep cooling but can't be vented
     public float HeatFraction => Mathf.Clamp01(heat / Mathf.Max(1, shotsBeforeOverheat));
     // Angles run clockwise from the top of the dial.
     public float NeedleAngle => needleAngle;
@@ -98,6 +99,14 @@ public class WeaponOverheat : MonoBehaviour
             CoolHeat();
             return;
         }
+        if (state == VentState.Ready)
+        {
+            CoolHeat();
+            return;
+        }
+
+        if (!IsHeld) // holstered: heat above still cools, but only the gun in your hands can be vented
+            return;
 
         if (state == VentState.Jammed)
         {
