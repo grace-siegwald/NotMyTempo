@@ -289787,6 +289787,17 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 9204545892706032398, guid: fbcba9f3c04374145a63ed923a36b021, type: 3}
       insertIndex: -1
       addedObject: {fileID: 848328880}
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2722618607240351796, guid: fbcba9f3c04374145a63ed923a36b021, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 891100898}
+    - targetCorrespondingSourceObject: {fileID: 2722618607240351796, guid: fbcba9f3c04374145a63ed923a36b021, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 891100908}
+    - targetCorrespondingSourceObject: {fileID: 2722618607240351796, guid: fbcba9f3c04374145a63ed923a36b021, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 891100909}
   m_SourcePrefab: {fileID: 100100000, guid: fbcba9f3c04374145a63ed923a36b021, type: 3}
 --- !u!224 &668063314 stripped
 RectTransform:
@@ -388144,6 +388155,58 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
+--- !u!1 &891100888 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2722618607240351796, guid: fbcba9f3c04374145a63ed923a36b021, type: 3}
+  m_PrefabInstance: {fileID: 668063313}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &891100898
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 891100888}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 609b8780f23d0014b878079c52cab281, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpreadModifier
+  pelletCount: 6
+  spreadAngle: 8
+  pelletDamageMultiplier: 0.35
+  rangeMultiplier: 0.4
+--- !u!114 &891100908
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 891100888}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9bcdf297a605045968c0f46325af203f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PierceModifier
+  enemiesToPierce: 3
+  beamDurationMultiplier: 4
+--- !u!114 &891100909
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 891100888}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cdeec5dfbb64aa741a0a842a61512042, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AOEModifier
+  shotsPerWave: 5
+  waveRadius: 5
+  waveDamage: 3
+  wavePrefab: {fileID: 3712338096964614935, guid: 444b0db5e42cf2d48b5d23c15fa491de, type: 3}
+  waveVisualDuration: 0.2
 --- !u!1 &910010430
 GameObject:
   m_ObjectHideFlags: 0

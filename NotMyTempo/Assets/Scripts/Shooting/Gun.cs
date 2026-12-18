@@ -1,4 +1,6 @@
+using System;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using FMODUnity;
 
@@ -31,6 +33,8 @@ public class Gun : MonoBehaviour
     [SerializeField] private LayerMask shootableLayers;
     [Tooltip("How long the laser line stays visible, in seconds")]
     [SerializeField] private float laserDuration = 0.07f;
+    [Tooltip("Spawned once per bullet to draw the shot")]
+    [SerializeField] private BeamTracer beamPrefab;
 
     [Header("Projectile")]
     [Tooltip("Prefab with ProjectileShoot and Rigidbody used for projectile delivery.")]
@@ -49,9 +53,7 @@ public class Gun : MonoBehaviour
     [SerializeField] private EventReference environmentHitSFX;
 
     private Camera _camera;
-    private AudioSource _audio;
-    private LineRenderer laserLine;
-    private WaitForSeconds laserWait;
+    private WeaponModifier[] _modifiers; // array of modifiers the gun can have
     private float nextFireTime;
 
     public enum DeliveryMethod { Hitscan, Projectile }
@@ -63,6 +65,9 @@ public class Gun : MonoBehaviour
     {
         get { return overheat != null && !overheat.CanFire; }
     }
+
+    public LayerMask ShootableLayers { get { return shootableLayers; } } // read-only, with the Player layer already removed in Awake
+
 
     // Fires one shot right now with the given damage multiplier (from the archetype). The archetype decides when to call this.
     public void Fire(float damageMultiplier)
@@ -78,17 +83,18 @@ public class Gun : MonoBehaviour
 
         // sets the next time the gun can fire
         nextFireTime = Time.time + fireCooldown;
-        // calculates the damage of this shot, factoring in the archetype's multiplier
-        float d = damage * damageMultiplier;
+        
+        ShotData shot = BuildBaseShot(damageMultiplier); // build the shot
+        ApplyModifiers(shot);
 
         // fires the shot based on delivery method
         if (deliveryMethod == DeliveryMethod.Projectile)
         {
-            FireProjectile(d);
+            FireProjectile(shot.Damage);
         }
         else
         {
-            FireHitscan(d);
+            FireHitscan(shot);
         }
     }
 
@@ -101,49 +107,16 @@ public class Gun : MonoBehaviour
             heatConductor = FindFirstObjectByType<Conductor>();
 
         _camera = GetComponentInParent<Camera>();
-        _audio = GetComponent<AudioSource>();
-        laserLine = GetComponent<LineRenderer>();
-        // creates a WaitForSeconds object for the laser duration so we don't have to keep creating new ones every time we shoot
-        laserWait = new WaitForSeconds(laserDuration);
+        _modifiers = GetComponents<WeaponModifier>(); // plural, gets all of them modifiers
         shootableLayers &= ~LayerMask.GetMask("Player");
     }
 
-    private void FireHitscan(float damage)
+    // Traces every pellet in the shot. The shot sound is played by the archetype (FMOD), not here.
+    private void FireHitscan(ShotData shot)
     {
-        StartCoroutine(PlayShotEffect());
-
-        Vector3 rayOrigin = _camera.ViewportToWorldPoint(new Vector3(0.5f, 0.5f, 0f)); // the center of the camera's viewport
-        Vector3 rayDirection = _camera.transform.forward; // the direction the camera is facing
-        laserLine.SetPosition(0, muzzle.position); // the bulllet starts at the muzzle
-
-        bool didHit = Physics.Raycast(rayOrigin, rayDirection, out RaycastHit hit, range, shootableLayers, QueryTriggerInteraction.Ignore);
-        if (!didHit) // if the raycast didn't hit anything, we just draw the laser line to the max range and return
+        foreach (Vector3 direction in shot.Directions)
         {
-            laserLine.SetPosition(1, rayOrigin + rayDirection * range);
-            return;
-        }
-
-        laserLine.SetPosition(1, hit.point); // if we hit something, we draw the laser line to the hit point
-
-        IDamageable target = hit.collider.GetComponentInParent<IDamageable>(); // get the IDamageable component on the hit object
-        if (target != null)
-        {
-            // Enemy impact sound
-            if (!enemyHitSFX.IsNull)
-                RuntimeManager.PlayOneShot(enemyHitSFX, hit.point);
-
-            target.TakeDamage(damage); // deals damage to the target if it has an IDamageable component
-        }
-        else
-        {
-            // Environment impact sound
-            if (!environmentHitSFX.IsNull)
-                RuntimeManager.PlayOneShot(environmentHitSFX, hit.point);
-        }
-
-        if (hit.rigidbody != null)
-        {
-            hit.rigidbody.AddForce(-hit.normal * hitForce); // adds force to the hit rigidbody (if it has one)
+            TraceShot(shot, direction);
         }
     }
     private void FireProjectile(float damage)
@@ -157,12 +130,102 @@ public class Gun : MonoBehaviour
         projectile.GetComponent<Rigidbody>().AddForce(muzzle.forward * projectileForce); // add force to the projectile's rigidbody to shoot it forward
     }
 
-    // plays the shot effect (sound and laser line) for a short duration
-    private IEnumerator PlayShotEffect()
+    // Building shot data
+    private ShotData BuildBaseShot(float damageMultiplier)
     {
-        laserLine.enabled = true;
-        yield return laserWait;
-        laserLine.enabled = false;
+        return new ShotData()
+        {
+            Damage = damage * damageMultiplier,
+            Range = range,
+            Origin = _camera.ViewportToWorldPoint(new Vector3(0.5f, 0.5f, 0f)), // the center of the camera's viewport
+            Directions = {_camera.transform.forward},
+            PierceCount = 0,
+            BeamDuration = laserDuration
+        };
     }
+    // Applying modifiers
+    private void ApplyModifiers(ShotData shot)
+    {
+        foreach (var modifier in _modifiers)
+        {
+            if (!modifier.isActiveAndEnabled)
+                continue; 
+            modifier.ModifyShot(shot);
+        }
+    }
+    // Render the shot in game, calculate its interactions
+    private void TraceShot(ShotData shot, Vector3 direction)
+    {
+        Vector3 endPoint = shot.Origin + direction * shot.Range; // where the beam ends if it hits nothing
+        Vector3 lastHitPoint = endPoint; // the last thing this pellet touched, for OnImpact
+        bool didHitAnything = false;
+        int enemiesHit = 0;
+        HashSet<IDamageable> damagedTargets = new HashSet<IDamageable>(); // so an enemy with several colliders only takes damage once
 
+
+        RaycastHit[] hits = Physics.RaycastAll(shot.Origin, direction, shot.Range, shootableLayers, QueryTriggerInteraction.Ignore);
+        Comparison<RaycastHit> closestFirst = (a, b) => a.distance.CompareTo(b.distance);
+        Array.Sort(hits, closestFirst);
+
+        foreach (RaycastHit hit in hits)
+        {
+            IDamageable target = hit.collider.GetComponentInParent<IDamageable>();
+            bool isEnemy = target != null;
+
+            bool isAlreadyDamaged = isEnemy && !damagedTargets.Add(target); // Add returns false if it was already in the set
+            if (isAlreadyDamaged)
+                continue;
+
+            didHitAnything = true;
+            lastHitPoint = hit.point;
+
+            if (hit.rigidbody != null)
+            {
+                hit.rigidbody.AddForce(-hit.normal * hitForce);
+            }
+
+            if (!isEnemy) // walls and props stop the beam
+            {
+                PlayImpactSound(environmentHitSFX, hit.point);
+                endPoint = hit.point;
+                break;
+            }
+
+            PlayImpactSound(enemyHitSFX, hit.point);
+            target.TakeDamage(shot.Damage);
+            enemiesHit++;
+
+            bool isOutOfPierces = enemiesHit > shot.PierceCount;
+            if (isOutOfPierces)
+            {
+                endPoint = hit.point;
+                break;
+            }
+        }
+
+        if (didHitAnything)
+        {
+            NotifyImpact(shot, lastHitPoint);
+        }
+
+        BeamTracer beam = Instantiate(beamPrefab);
+        beam.Show(muzzle.position, endPoint, shot.BeamDuration);
+    }
+    private void NotifyImpact(ShotData shot, Vector3 point)
+    {
+        foreach (var modifier in _modifiers)
+        {
+            if (!modifier.isActiveAndEnabled)
+                continue; 
+            modifier.OnImpact(shot, point);
+        }
+    }
+    // Plays an FMOD one-shot at a hit point, if a sound is assigned
+    private void PlayImpactSound(EventReference sound, Vector3 point)
+    {
+        if (!sound.IsNull)
+        {
+            RuntimeManager.PlayOneShot(sound, point);
+        }
+    }
 }
