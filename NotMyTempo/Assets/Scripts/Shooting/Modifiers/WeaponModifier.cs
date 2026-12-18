@@ -14,6 +14,11 @@ using UnityEngine;
 [RequireComponent(typeof(Gun))]
 public abstract class WeaponModifier : MonoBehaviour // abstract so no one can just add one of these as a component (no no no!)
 {
+    protected Gun Gun { get; private set; }
+    protected virtual void Awake()
+    {
+        Gun = GetComponent<Gun>();
+    }
     public virtual void ModifyShot(ShotData shot) { } // Called once per shot before it fires. This is where the shot "changes"
     public virtual void OnImpact(ShotData shot, Vector3 point) { } // Called once per "pellet" at the point where that pellet impacted
     protected virtual void OnDisable() { } // Just here to make Unity show the enable checkbox in the Inspector (also might need to overwrite in subclasses)

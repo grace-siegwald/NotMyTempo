@@ -48,6 +48,8 @@ public class Gun : MonoBehaviour
 
     public bool IsReady { get { return Time.time >= nextFireTime; } }
 
+    public LayerMask ShootableLayers { get { return shootableLayers; } } // read-only, with the Player layer already removed in Awake
+
 
     // Fires one shot right now with the given damage multiplier (from the archetype). The archetype decides when to call this.
     public void Fire(float damageMultiplier)
