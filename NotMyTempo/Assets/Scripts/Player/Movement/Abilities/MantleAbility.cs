@@ -1,4 +1,5 @@
 using UnityEngine;
+using FMODUnity;
 
 /// <summary>
 ///     A mantle needs three things:
@@ -44,6 +45,9 @@ public class MantleAbility : MovementAbility
     private float _exitSpeed;
     private float _lastEndTime = float.NegativeInfinity; // negative infinity is better than zero in Unity for some reason
 
+    //FMOD
+    [SerializeField] EventReference mantleSFX;
+
     public override int Priority {  get { return mantlePriority; } }
     public override bool CanJumpCancel { get { return false; } } // jump is buffered until right after mantle instead
     public override bool MovesTransformDirectly {  get { return true; } }
@@ -85,6 +89,9 @@ public class MantleAbility : MovementAbility
 
     protected override void OnActivated() // all the things we need to set when we start a mantle 
     {
+        //FMOD
+        RuntimeManager.PlayOneShot(mantleSFX, Motor.transform.position);
+
         _startPosition = Motor.transform.position;
         _progress = 0f; // set progress to zero at activation
 

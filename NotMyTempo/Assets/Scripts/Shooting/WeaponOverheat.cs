@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using FMODUnity;
 
 /// <summary>Heat and venting rules only. WeaponOverheatHUD reads the public state.</summary>
 [DisallowMultipleComponent]
@@ -55,6 +56,9 @@ public class WeaponOverheat : MonoBehaviour
     public int HitsRequired => Mathf.Max(1, hitsToVent);
     public int MissLimit => Mathf.Max(1, missesBeforeJam);
 
+    [Header("FMOD")]
+    [SerializeField] private EventReference overheatedSFX;
+
     private void OnEnable()
     {
         // Disabling the weapon pauses cooling instead of applying a large catch-up.
@@ -72,7 +76,13 @@ public class WeaponOverheat : MonoBehaviour
         lastShotTime = Time.time;
 
         if (heat >= Mathf.Max(1, shotsBeforeOverheat))
+        {
             state = VentState.Overheated;
+
+            //FMOD
+            if (!overheatedSFX.IsNull)
+                RuntimeManager.PlayOneShot(overheatedSFX, transform.position);
+        }
 
         // The shot that fills the meter is still allowed.
         return true;

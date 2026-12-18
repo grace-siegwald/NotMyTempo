@@ -26,6 +26,7 @@ public abstract class MovementAbility : MonoBehaviour
     protected PlayerMotor Motor { get; private set; }
     protected PlayerInput InputReader { get { return Motor.InputReader; } } 
     protected MovementStats Stats { get { return Motor.Stats; } }
+    protected Conductor Conductor { get { return Motor.Conductor; }}
 
 
     // -- methods -- 

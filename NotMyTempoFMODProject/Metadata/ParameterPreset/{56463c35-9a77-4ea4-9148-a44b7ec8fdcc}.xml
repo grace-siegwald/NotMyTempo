@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="ParameterPreset" id="{56463c35-9a77-4ea4-9148-a44b7ec8fdcc}">
+		<property name="name">
+			<value>Landing Distance</value>
+		</property>
+		<relationship name="folder">
+			<destination>{3a636bcc-1b75-41fa-bd9e-9bdb6376ccb0}</destination>
+		</relationship>
+		<relationship name="parameter">
+			<destination>{a76492cc-5b38-4f65-b457-9239c7b2372c}</destination>
+		</relationship>
+	</object>
+	<object class="GameParameter" id="{a76492cc-5b38-4f65-b457-9239c7b2372c}">
+		<property name="parameterType">
+			<value>1</value>
+		</property>
+		<property name="maximum">
+			<value>2</value>
+		</property>
+		<property name="initialValue">
+			<value>0</value>
+		</property>
+	</object>
+</objects>

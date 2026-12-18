@@ -2,18 +2,28 @@ using System;
 using UnityEngine;
 
 /// <summary>
-/// The player's health. Other scripts listen to its events
-/// instead of checking it every frame.
+/// Tracks player health, regeneration, and death.
+/// Notifies listeners whenever health changes.
 /// </summary>
 public class PlayerHealth : MonoBehaviour, IDamageable
 {
-    [SerializeField] private float maxHealth = 100f;
+    [SerializeField, Min(1f)] private float maxHealth = 100f;
+
+    [Header("Regeneration")]
+    [Tooltip("Health restored per second.")]
+    [SerializeField, Min(0f)] private float regenerationRate = 5f;
+
+    [Tooltip("Seconds without taking damage before healing begins.")]
+    [SerializeField, Min(0f)] private float regenerationDelay = 3f;
 
     public float MaxHealth => maxHealth;
     public float CurrentHealth { get; private set; }
     public bool IsDead => CurrentHealth <= 0f;
-    public event Action<float, float> OnHealthChanged; // Fired whenever health changes. Passes (current, max).
-    public event Action OnDied; // Fired once, the moment the player dies.
+
+    public event Action<float, float> OnHealthChanged;
+    public event Action OnDied;
+
+    private float regenerationStartTime;
 
     private void Awake()
     {
@@ -22,7 +32,24 @@ public class PlayerHealth : MonoBehaviour, IDamageable
 
     private void Start()
     {
-        // Tell listeners the starting health, so the health bar starts full
+        OnHealthChanged?.Invoke(CurrentHealth, maxHealth);
+    }
+
+    private void Update()
+    {
+        if (IsDead || CurrentHealth >= maxHealth || regenerationRate <= 0f)
+            return;
+
+        // Only heal for the part of this frame after the delay expires.
+        float healingTime = Time.time - Mathf.Max(
+            Time.time - Time.deltaTime, regenerationStartTime);
+
+        if (healingTime <= 0f)
+            return;
+
+        CurrentHealth = Mathf.Min(
+            maxHealth, CurrentHealth + regenerationRate * healingTime);
+
         OnHealthChanged?.Invoke(CurrentHealth, maxHealth);
     }
 
@@ -31,13 +58,14 @@ public class PlayerHealth : MonoBehaviour, IDamageable
         if (IsDead || damage <= 0f)
             return;
 
+        // Each hit restarts the regeneration delay.
+        regenerationStartTime = Time.time + regenerationDelay;
+
         CurrentHealth = Mathf.Max(0f, CurrentHealth - damage);
         OnHealthChanged?.Invoke(CurrentHealth, maxHealth);
 
         if (IsDead)
-        {
             Die();
-        }
     }
 
     private void Die()

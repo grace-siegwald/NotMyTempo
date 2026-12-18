@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
 using Unity.Mathematics;
+using FMODUnity;
 
 /// <summary>
 /// Handles all the velocity stuff and moves the CharacterController (hence "motor"). Also manages running and gravity!
@@ -37,6 +38,7 @@ public class PlayerMotor : MonoBehaviour
     // constants / getting components
     private CharacterController _controller;
     private PlayerInput _inputReader;
+    private Conductor _conductor;
     private readonly List<MovementAbility> _abilities = new List<MovementAbility>();
     private Vector3 _velocity; // THE BIG HOMIE, THE MAN OF THE HOUR
     private const float RisingSpeedThreshold = 0.01f; // new stuff, not fully understood
@@ -49,8 +51,17 @@ public class PlayerMotor : MonoBehaviour
     private bool _hasJumpedSinceGrounded; // has the player jumped since they've been on the ground? (needed bc coyoted time)
     private const float CapsuleCheckRadiusScale = 0.95f; // used for checking radius 
     private const float CapsuleCheckLift = 0.1f; // used for checking lift of capsule
-    private const float HeightTolerance = 0.01f; 
+    private const float HeightTolerance = 0.01f;
 
+    [Header("Jump and Landing Audio")]
+    [SerializeField] private EventReference jumpSFX;
+    [SerializeField] private EventReference landingSFX;
+    [SerializeField] private string landingParameterName = "Landing Distance";
+
+    [SerializeField] private float hardLandingThreshold = 30f;
+
+    [SerializeField] private float softLandingValue = 0f;
+    [SerializeField] private float hardLandingValue = 1f;
 
     // Properties (using the get accessors to recalculate every time it's "read" in Update)
     public Vector3 HorizontalVelocity { get { return new Vector3(_velocity.x, 0f, _velocity.z); } }
@@ -74,6 +85,7 @@ public class PlayerMotor : MonoBehaviour
     public MovementAbility ActiveAbility { get; private set; }
     public CharacterController Controller { get { return _controller; } }
     public LayerMask GroundMask { get { return _groundMask; } }
+    public Conductor Conductor { get { return _conductor; }}
     public Vector3 Velocity
     {
         get { return _velocity; }
@@ -84,6 +96,11 @@ public class PlayerMotor : MonoBehaviour
     {
         _controller = GetComponent<CharacterController>();
         _inputReader = GetComponent<PlayerInput>();
+        _conductor = GetComponentInChildren<Conductor>(true);
+        if (_conductor == null)
+        {
+            Debug.LogError("PlayerMotor requires a Conductor component on this GameObject or one of its children.", this);
+        }
 
         if (_stats == null)
         {
@@ -252,6 +269,9 @@ public class PlayerMotor : MonoBehaviour
             return;
         }
         _inputReader.ConsumeJump();
+
+        //FMOD
+        RuntimeManager.PlayOneShot(jumpSFX);
 
         if (!isGroundJump)
         {
@@ -428,6 +448,9 @@ public class PlayerMotor : MonoBehaviour
         bool hasJustLanded = IsGrounded && !wasGrounded;
         if (hasJustLanded) // reset air jumps 
         {
+            //FMOD
+            PlayLandingSound();
+
             _airJumpsUsed = 0;
             _hasJumpedSinceGrounded = false;
             _landedTime = Time.time;
@@ -480,5 +503,40 @@ public class PlayerMotor : MonoBehaviour
         {
             SetHorizontalVelocity(actualHorizontalVelocity);
         }
+    }
+
+    //FMOD Hard vs. Soft Landings
+    private void PlayLandingSound()
+    {
+        float impactSpeed = Mathf.Max(0f, -_velocity.y);
+
+        bool isHardLanding = impactSpeed >= hardLandingThreshold;
+
+        var landingInstance = RuntimeManager.CreateInstance(landingSFX);
+
+        landingInstance.setParameterByName(
+            landingParameterName,
+            isHardLanding ? hardLandingValue : softLandingValue
+        );
+
+        landingInstance.set3DAttributes(
+            RuntimeUtils.To3DAttributes(transform)
+        );
+
+        landingInstance.start();
+        landingInstance.release();
+    }
+
+    // --- Beat Helpers ---
+    // If we're going to be moving to the beat as well, we need these beat helpers copied from Fire Acrchtypes
+    // Needed to correctly judge what beat an action happened
+    protected int NearestBeat() // Rounds the current song time to the nearest beat and returns that beat number
+    {
+        return Mathf.RoundToInt(Conductor.SongTime / Conductor.SecondsPerBeat);
+    }
+
+    protected float BeatsSince(int beat) // returns same thing as above, but as a float, smoooooth decimal value
+    {
+        return Conductor.SongTime / Conductor.SecondsPerBeat - beat;
     }
 }
