@@ -60,6 +60,9 @@ public class MovementStats : ScriptableObject
     [SerializeField] private float _dashExitSpeed = 14f;
     [Tooltip("Horizontal speed a dash-jump lanches, m/s. faster than running, slower than the dash itself")]
     [SerializeField] private float _dashJumpSpeed = 16f;
+    [Tooltip("How much of a dash you get off-beat, 0-1. Changes the dash's length. 1 = the beat doesn't matter.")]
+    [Range(0f, 1f)]
+    [SerializeField] private float _offBeatDashScale = 0.6f;
 
     // Slide Stuff
     [Header("Slide")]
@@ -107,6 +110,7 @@ public class MovementStats : ScriptableObject
     public float DashRechargeTime => _dashRechargeTime;
     public float DashExitSpeed => _dashExitSpeed;
     public float DashJumpSpeed => _dashJumpSpeed;
+    public float OffBeatDashScale => _offBeatDashScale;
     // -- Slide -- 
     public float SlideBoost  => _slideBoost;
     public float SlideFriction => _slideFriction;

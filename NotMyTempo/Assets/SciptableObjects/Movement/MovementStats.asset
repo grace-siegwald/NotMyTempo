@@ -32,6 +32,7 @@ MonoBehaviour:
   _dashRechargeTime: 1
   _dashExitSpeed: 14
   _dashJumpSpeed: 16
+  _offBeatDashScale: 0.4
   _slideBoost: 5
   _slideFriction: 5
   _slideMinimumSpeed: 5

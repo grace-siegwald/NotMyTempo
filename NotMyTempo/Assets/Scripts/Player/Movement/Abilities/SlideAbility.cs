@@ -1,4 +1,6 @@
 using UnityEngine;
+using FMODUnity;
+using FMOD.Studio;
 
 /// <summary>
 /// Titanfall / Ultrakill slide. Hold slide while moving fast on the ground, or land while holding it.
@@ -15,6 +17,10 @@ public class SlideAbility : MovementAbility
     private const int SlidePriority = 10;
     private const float MinimumVelocitySqrMagnitude = 0.0001f;
     private float _airborneTime;
+
+    //FMOD
+    [SerializeField] EventReference slideSFX;
+    private FMOD.Studio.EventInstance slideInstance;
     
     public override int Priority { get { return SlidePriority; } }
     public override bool WantsToActivate()
@@ -69,6 +75,11 @@ public class SlideAbility : MovementAbility
     }
     protected override void OnActivated()
     {
+        //FMOD
+        slideInstance = RuntimeManager.CreateInstance(slideSFX);
+        slideInstance.set3DAttributes(RuntimeUtils.To3DAttributes(Motor.transform.position));
+        slideInstance.start();
+
         Motor.WantsToCrouch = true;
         _airborneTime = 0f;
 
@@ -78,6 +89,10 @@ public class SlideAbility : MovementAbility
     }
     protected override void OnDeactivated()
     {
+        //FMOD
+        slideInstance.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
+        slideInstance.release();
+
         Motor.WantsToCrouch = false;
     }
     /// <summary>

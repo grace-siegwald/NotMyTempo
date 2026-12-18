@@ -2,11 +2,12 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using FMODUnity;
 
 /// <summary>
 /// Knows what a shot does :)
 /// The weapon "type": what a shot does once it's fired (damage, range, hitscan or projectile, effects).
-/// It never reads input and never checks the beat. A FireArchetype on the same object decides
+/// It never reads input. It reads the beat window only for shot heat; a FireArchetype decides
 /// WHEN to call Fire(), so any gun type can use any archetype.
 /// </summary>
 public class Gun : MonoBehaviour
@@ -36,8 +37,20 @@ public class Gun : MonoBehaviour
     [SerializeField] private BeamTracer beamPrefab;
 
     [Header("Projectile")]
+    [Tooltip("Prefab with ProjectileShoot and Rigidbody used for projectile delivery.")]
     [SerializeField] private GameObject projectilePrefab;
+    [Tooltip("Force applied to the projectile along the muzzle forward direction.")]
     [SerializeField] private float projectileForce = 1500f;
+
+    [Header("Overheat")]
+    [Tooltip("Optional heat mechanic on this gun. Leave empty for a gun without overheating.")]
+    [SerializeField] private WeaponOverheat overheat;
+    [Tooltip("Music timing source used only to read the beat window for shot heat. The archetype still judges actions.")]
+    [SerializeField] private Conductor heatConductor;
+
+    [Header("FMOD")]
+    [SerializeField] private EventReference enemyHitSFX;
+    [SerializeField] private EventReference environmentHitSFX;
 
     private Camera _camera;
     private AudioSource _audio;
@@ -46,7 +59,13 @@ public class Gun : MonoBehaviour
 
     public enum DeliveryMethod { Hitscan, Projectile }
 
-    public bool IsReady { get { return Time.time >= nextFireTime; } }
+    public bool IsReady { get { return Time.timeScale > 0f && Time.time >= nextFireTime && (overheat == null || overheat.CanFire); } }
+    
+    //FMOD
+    public bool IsOverheated
+    {
+        get { return overheat != null && !overheat.CanFire; }
+    }
 
     public LayerMask ShootableLayers { get { return shootableLayers; } } // read-only, with the Player layer already removed in Awake
 
@@ -54,6 +73,15 @@ public class Gun : MonoBehaviour
     // Fires one shot right now with the given damage multiplier (from the archetype). The archetype decides when to call this.
     public void Fire(float damageMultiplier)
     {
+        // Keep the original Fire(float) API used by the team's FireArchetype scripts.
+        if (!IsReady)
+            return;
+
+        // Read timing without JudgeAction(), which would emit a second judgement.
+        bool onBeat = heatConductor != null && heatConductor.isWithinBuffer;
+        if (overheat != null && !overheat.TryFire(onBeat))
+            return;
+
         // sets the next time the gun can fire
         nextFireTime = Time.time + fireCooldown;
         
@@ -74,6 +102,11 @@ public class Gun : MonoBehaviour
     // gets all the coponents we need references to, and removes the Player layer from the shootable layers so you can't shoot yourself
     private void Awake()
     {
+        if (overheat == null)
+            overheat = GetComponent<WeaponOverheat>();
+        if (heatConductor == null)
+            heatConductor = FindFirstObjectByType<Conductor>();
+
         _camera = GetComponentInParent<Camera>();
         _audio = GetComponent<AudioSource>();
         _modifiers = GetComponents<WeaponModifier>(); // plural, gets all of them modifiers
@@ -82,6 +115,40 @@ public class Gun : MonoBehaviour
 
     private void FireHitscan(ShotData shot)
     {
+        StartCoroutine(PlayShotEffect());
+
+        Vector3 rayOrigin = _camera.ViewportToWorldPoint(new Vector3(0.5f, 0.5f, 0f)); // the center of the camera's viewport
+        Vector3 rayDirection = _camera.transform.forward; // the direction the camera is facing
+        laserLine.SetPosition(0, muzzle.position); // the bulllet starts at the muzzle
+
+        bool didHit = Physics.Raycast(rayOrigin, rayDirection, out RaycastHit hit, range, shootableLayers, QueryTriggerInteraction.Ignore);
+        if (!didHit) // if the raycast didn't hit anything, we just draw the laser line to the max range and return
+        {
+            laserLine.SetPosition(1, rayOrigin + rayDirection * range);
+            return;
+        }
+
+        laserLine.SetPosition(1, hit.point); // if we hit something, we draw the laser line to the hit point
+
+        IDamageable target = hit.collider.GetComponentInParent<IDamageable>(); // get the IDamageable component on the hit object
+        if (target != null)
+        {
+            // Enemy impact sound
+            if (!enemyHitSFX.IsNull)
+                RuntimeManager.PlayOneShot(enemyHitSFX, hit.point);
+
+            target.TakeDamage(damage); // deals damage to the target if it has an IDamageable component
+        }
+        else
+        {
+            // Environment impact sound
+            if (!environmentHitSFX.IsNull)
+                RuntimeManager.PlayOneShot(environmentHitSFX, hit.point);
+        }
+
+        if (hit.rigidbody != null)
+        {
+            hit.rigidbody.AddForce(-hit.normal * hitForce); // adds force to the hit rigidbody (if it has one)
         _audio.Play();
         foreach (Vector3 direction in shot.Directions)
         {
@@ -98,6 +165,15 @@ public class Gun : MonoBehaviour
 
         projectile.GetComponent<Rigidbody>().AddForce(muzzle.forward * projectileForce); // add force to the projectile's rigidbody to shoot it forward
     }
+
+    // plays the shot effect (sound and laser line) for a short duration
+    private IEnumerator PlayShotEffect()
+    {
+        laserLine.enabled = true;
+        yield return laserWait;
+        laserLine.enabled = false;
+    }
+
     
     // Building shot data
     private ShotData BuildBaseShot(float damageMultiplier)
@@ -188,4 +264,3 @@ public class Gun : MonoBehaviour
         }
     }
 }
-

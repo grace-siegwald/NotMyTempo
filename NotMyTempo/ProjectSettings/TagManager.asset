@@ -6,6 +6,8 @@ TagManager:
   tags:
   - PlayerProjectile
   - Enemy
+  - ConcreteFloor
+  - MetalFloor
   layers:
   - Default
   - TransparentFX
